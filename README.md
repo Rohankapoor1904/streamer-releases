@@ -23,24 +23,25 @@
 
 ---
 
-## 📥 Downloads (Latest Stable v1.3.11)
+## 📥 Downloads (Latest Stable v1.3.12)
 
 Choose the package that matches your device architecture:
 
 | Architecture | Recommended Devices | Download Link |
 |---|---|---|
-| **ARM64-v8a (Recommended)** | Most modern Android devices (2016+) | [⬇️ Download ARM64 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.11/app-arm64-v8a-release.apk) |
-| **ARMeabi-v7a** | Older 32-bit smartphones and tablets | [⬇️ Download ARMv7 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.11/app-armeabi-v7a-release.apk) |
-| **Universal (All-in-One)** | Works on all Android CPUs | [⬇️ Download Universal APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.11/app-universal-release.apk) |
+| **ARM64-v8a (Recommended)** | Most modern Android devices (2016+) | [⬇️ Download ARM64 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.12/app-arm64-v8a-release.apk) |
+| **ARMeabi-v7a** | Older 32-bit smartphones and tablets | [⬇️ Download ARMv7 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.12/app-armeabi-v7a-release.apk) |
+| **Universal (All-in-One)** | Works on all Android CPUs | [⬇️ Download Universal APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.12/app-universal-release.apk) |
 
 ---
 
-## 🆕 What's New in v1.3.11
+## 🆕 What's New in v1.3.12
 
-- ⚡ **Parallel HTTP Stream Proxy & Torrent Speed Boost**: Added native OkHttp parallel-range proxy (`LocalStreamProxyModule`) forwarding full custom headers (`Origin`, `Authorization`, `Cookie`, `Referer`) and upgrading throttled single-socket hosts to 4 concurrent Range workers, plus `--http-reconnect` and VLC `--prefetch-*` read-ahead.
-- 🔄 **Zero Spurious Loading Spinners on Stable Internet**: Memoized `VLCPlayer` source identity (`mActiveSourceKey`), added a 20s torrent pause grace delay, raised buffering/liveness debounces, and stopped bogus unpause/resume spinner flashes on buffered playback.
-- 🎬 **Vega Next Episode & Continue Watching Engine**: Ported chronological descending/ascending episode sorting, removed finale `+1` hallucinations, fixed subtitle reset and failure rollback, added 10s AutoNext cancel on Back/seek-back, and advanced Continue Watching cards instead of deleting shows.
-- 🛡️ **Provider Meta→Stream & WAF Cookie Fixes**: Persisted solved `WafWebViewDialog` cookies into `providerCookieJar`, restored interactive WAF modals, fixed `ExtensionManager` movie `episodesLink` / generic season / descending episode matching, and hardened `ProviderManager` & `sandboxBridge` concurrency.
+- 🛠️ **Fixed Player Screen Crash on Open**: Fixed a hook/ref initialization-order crash in `PlayerScreen` (`progressTicksRef` accessed before `useRef` declaration) that threw `TypeError: Cannot read property 'current' of undefined` when opening the player.
+- 🛡️ **Automatic Background Verification (No Repeated Modals)**: Restored silent background WebView execution (`isBackground: true` default) with an `8s` quiet window, extended 10-minute per-author cookie-jar reuse, non-challenge HTML auto-resolve, and scoped per-domain cooldowns so verification runs automatically without popping up repeated dialogs.
+- ✅ **Full Vega-Parity Streaming Stack Included**: Includes the native parallel-range stream proxy (`LocalStreamProxyModule`), VLC source memoization (`mActiveSourceKey`), zero-stutter debounce tuning, chronological Next Episode engine, and Continue Watching episode advancement.
+
+---
 
 ---
 
