@@ -23,23 +23,25 @@
 
 ---
 
-## 📥 Downloads (Latest Stable v1.3.12)
+## 📥 Downloads (Latest Stable v1.3.13)
 
 Choose the package that matches your device architecture:
 
 | Architecture | Recommended Devices | Download Link |
 |---|---|---|
-| **ARM64-v8a (Recommended)** | Most modern Android devices (2016+) | [⬇️ Download ARM64 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.12/app-arm64-v8a-release.apk) |
-| **ARMeabi-v7a** | Older 32-bit smartphones and tablets | [⬇️ Download ARMv7 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.12/app-armeabi-v7a-release.apk) |
-| **Universal (All-in-One)** | Works on all Android CPUs | [⬇️ Download Universal APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.12/app-universal-release.apk) |
+| **ARM64-v8a (Recommended)** | Most modern Android devices (2016+) | [⬇️ Download ARM64 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.13/app-arm64-v8a-release.apk) |
+| **ARMeabi-v7a** | Older 32-bit smartphones and tablets | [⬇️ Download ARMv7 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.13/app-armeabi-v7a-release.apk) |
+| **Universal (All-in-One)** | Works on all Android CPUs | [⬇️ Download Universal APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.13/app-universal-release.apk) |
 
 ---
 
-## 🆕 What's New in v1.3.12
+## 🆕 What's New in v1.3.13
 
-- 🛠️ **Fixed Player Screen Crash on Open**: Fixed a hook/ref initialization-order crash in `PlayerScreen` (`progressTicksRef` accessed before `useRef` declaration) that threw `TypeError: Cannot read property 'current' of undefined` when opening the player.
-- 🛡️ **Automatic Background Verification (No Repeated Modals)**: Restored silent background WebView execution (`isBackground: true` default) with an `8s` quiet window, extended 10-minute per-author cookie-jar reuse, non-challenge HTML auto-resolve, and scoped per-domain cooldowns so verification runs automatically without popping up repeated dialogs.
-- ✅ **Full Vega-Parity Streaming Stack Included**: Includes the native parallel-range stream proxy (`LocalStreamProxyModule`), VLC source memoization (`mActiveSourceKey`), zero-stutter debounce tuning, chronological Next Episode engine, and Continue Watching episode advancement.
+- 🎨 **Restored All App, Navigation & Player Icons**: Fixed Gradle release resource caching in `build_release.ps1` (`--no-build-cache` + full resource intermediate cleanup + post-build `.ttf` verification) so all bundled vector-icon (`Ionicons`, `MaterialIcons`, `MaterialCommunityIcons`) and Inter fonts are cleanly packaged in every release APK.
+- ⏩ **Fixed +10s Seek Resetting Download-Only Streams to 0:00**:
+- 🛠️ **Includes v1.3.12 Fixes**: Fixes the `PlayerScreen` open crash (`progressTicksRef` ref order) and keeps WAF verification running automatically in the background without modal spam.
+
+---
 
 ---
 
