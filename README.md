@@ -23,24 +23,26 @@
 
 ---
 
-## 📥 Downloads (Latest Stable v1.3.10)
+## 📥 Downloads (Latest Stable v1.3.11)
 
 Choose the package that matches your device architecture:
 
 | Architecture | Recommended Devices | Download Link |
 |---|---|---|
-| **ARM64-v8a (Recommended)** | Most modern Android devices (2016+) | [⬇️ Download ARM64 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.10/app-arm64-v8a-release.apk) |
-| **ARMeabi-v7a** | Older 32-bit smartphones and tablets | [⬇️ Download ARMv7 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.10/app-armeabi-v7a-release.apk) |
-| **Universal (All-in-One)** | Works on all Android CPUs | [⬇️ Download Universal APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.10/app-universal-release.apk) |
+| **ARM64-v8a (Recommended)** | Most modern Android devices (2016+) | [⬇️ Download ARM64 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.11/app-arm64-v8a-release.apk) |
+| **ARMeabi-v7a** | Older 32-bit smartphones and tablets | [⬇️ Download ARMv7 APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.11/app-armeabi-v7a-release.apk) |
+| **Universal (All-in-One)** | Works on all Android CPUs | [⬇️ Download Universal APK](https://github.com/Rohankapoor1904/streamer-releases/releases/download/v1.3.11/app-universal-release.apk) |
 
 ---
 
-## 🆕 What's New in v1.3.10
+## 🆕 What's New in v1.3.11
 
-- 🔧 **Gateway Loopback & Double-Port Playback Fix**: Fixed `resolvePlayableUrl` producing malformed `:3045:3045` URLs and stopped rewriting `127.0.0.1` to the Wi-Fi LAN IP across in-app and external player playback (`PlayerScreen`, `StreamListScreen`, `playerHelpers`).
-- ⚡ **Faster Provider & Stream Loading on Wi-Fi**: Prevented `ProviderManager` from re-running failed network `ETIMEDOUT` calls in-process, expanded `ProviderHttpModule` from 8 to 20 threads with a 10s TCP connect timeout cap, and added HTTP `429` backoff retry for addons on shared Wi-Fi IPs.
-- 🛡️ **Sandbox `Aes.sha1` & Serialized WAF Challenges**: Added `Aes` (`sha1`/`sha256`/`sha512`) to `providerContext` in both the WebView sandbox runtime and in-process fallback, and serialized concurrent `openWebView` calls to prevent `WAF_DIALOG_BUSY` failures during parallel searches.
-- 📝 **Cleaner Error Logs & Notifee Background Handler**: Registered `notifee.onBackgroundEvent` in `index.js`, logged genuine player debounce failures, and downgraded expected provider 403/404/DNS-unresolvable search errors out of fatal error logs.
+- ⚡ **Parallel HTTP Stream Proxy & Torrent Speed Boost**: Added native OkHttp parallel-range proxy (`LocalStreamProxyModule`) forwarding full custom headers (`Origin`, `Authorization`, `Cookie`, `Referer`) and upgrading throttled single-socket hosts to 4 concurrent Range workers, plus `--http-reconnect` and VLC `--prefetch-*` read-ahead.
+- 🔄 **Zero Spurious Loading Spinners on Stable Internet**: Memoized `VLCPlayer` source identity (`mActiveSourceKey`), added a 20s torrent pause grace delay, raised buffering/liveness debounces, and stopped bogus unpause/resume spinner flashes on buffered playback.
+- 🎬 **Vega Next Episode & Continue Watching Engine**: Ported chronological descending/ascending episode sorting, removed finale `+1` hallucinations, fixed subtitle reset and failure rollback, added 10s AutoNext cancel on Back/seek-back, and advanced Continue Watching cards instead of deleting shows.
+- 🛡️ **Provider Meta→Stream & WAF Cookie Fixes**: Persisted solved `WafWebViewDialog` cookies into `providerCookieJar`, restored interactive WAF modals, fixed `ExtensionManager` movie `episodesLink` / generic season / descending episode matching, and hardened `ProviderManager` & `sandboxBridge` concurrency.
+
+---
 
 ---
 
